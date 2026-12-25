@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- The page behind the QR codes printed in the books: .../v/?Q001. Its address must never change.
+     It opens without signing in, and loads no sign-in, progress or lesson files: only a topic's video titles, pictures and player. -->
+<html lang="bn" data-theme="light">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8"><base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1a1f"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>বইয়ের ভিডিও · MathMinistration</title>
+<link rel="stylesheet" href="library/library.css?v=13">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>#topic{max-width:760px;margin:auto;padding:22px 14px 60px}#topic h1{font:600 25px/1.45 var(--bn);margin:4px 0 6px}#topic .where{color:var(--mut)}#topic .wait{display:grid;place-items:center;min-height:74px;padding:14px;background:var(--card2);color:var(--soft);text-align:center}#topic .lesson{display:block;margin-top:22px;text-align:center}#topic .lesson small{display:block;font-weight:400}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="assets/brand.svg" width="36" height="36" alt=""><span>MathMinistration</span></a></header>
+<main id="topic"><p class="loading" role="status">ভিডিওর তালিকা আনা হচ্ছে…</p></main>
+<noscript><p style="padding:20px">ভিডিও দেখতে ব্রাউজারের JavaScript চালু করুন।</p></noscript>
+<script src="library/clip-player.js?v=2"></script>
+<script>
+(()=>{
+const P=ClipPlayer,esc=P.esc,box=document.getElementById('topic'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const code=(location.search.match(/q\d{3,4}/i)||[''])[0].toUpperCase();let list=[];
+const say=(t,p,again)=>{box.innerHTML=`<h1>${t}</h1><p>${p}</p><p style="margin-top:18px">${again?'<button class="btn" id="again">আবার চেষ্টা করুন</button> ':''}<a class="btn" href="index.html">পাঠাগারে যান</a></p>`;const b=document.getElementById('again');if(b)b.onclick=()=>location.reload()};
+const card=c=>`<figure class="clip" data-clip="${esc(c.k)}">${c.y?`<div class="screen">${P.face(c)}</div>`:'<p class="wait">ভিডিওটি শিগগিরই আসছে</p>'}<figcaption><b>${esc(c.t)}</b><small>${bn(c.s)} সেকেন্ড</small>${c.y?P.outside(c):''}</figcaption></figure>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=play]');if(b)P.play(list.find(c=>c.k===b.dataset.k),b,k=>list.find(c=>c.k===k))});
+const unknown=()=>say('এই কোডটি পাওয়া গেল না','বইয়ের QR কোডটি আবার স্ক্যান করুন, অথবা পাঠাগারে গিয়ে বিষয়টি খুঁজুন।');
+if(!code)return unknown();
+fetch(`v/q/${code}.json`,{cache:'no-cache'}).then(r=>{if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()}).then(d=>{
+ if(!d)return unknown();list=d.c;document.title=d.t+' · ভিডিও';
+ box.innerHTML=`<p class="where">খণ্ড ${bn(d.v)} · ${esc(d.n)}</p><h1>${esc(d.t)}</h1><p class="where">${bn(list.length)}টি ভিডিও</p>${list.map(card).join('')}<a class="btn lesson" href="learn.html#/${esc(d.h)}">পুরো পাঠ পড়ুন<small>পাঠাগারে সাইন ইন লাগবে</small></a>`
+}).catch(()=>say('ভিডিওর তালিকা আনা গেল না','ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',1));
+})();
+</script>
+</body></html>

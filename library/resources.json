@@ -1,0 +1,244 @@
+{
+ "checked": "2026-12-22",
+ "links": [
+  {
+   "u": "https://bpsc.gov.bd/",
+   "t": "বাংলাদেশ সরকারী কর্ম কমিশন",
+   "d": "বিসিএস বিজ্ঞপ্তি, সিলেবাস ও ফল",
+   "k": "official",
+   "at": [
+    "5/01-bcs"
+   ]
+  },
+  {
+   "u": "https://erecruitment.bb.org.bd/",
+   "t": "বাংলাদেশ ব্যাংক নিয়োগ",
+   "d": "এডি ও সমন্বিত ব্যাংকের বিজ্ঞপ্তি ও প্রবেশপত্র",
+   "k": "official",
+   "at": [
+    "5/02-bb-ad",
+    "5/03-bank-so"
+   ]
+  },
+  {
+   "u": "https://www.bb.org.bd/en/index.php/monetaryactivity/monetary_policy",
+   "t": "মুদ্রানীতি বিবৃতি",
+   "d": "নীতি সুদহার ও লক্ষ্যমাত্রার মূল দলিল",
+   "k": "official",
+   "at": [
+    "4/15-banking"
+   ]
+  },
+  {
+   "u": "https://bbs.gov.bd/",
+   "t": "বাংলাদেশ পরিসংখ্যান ব্যুরো",
+   "d": "জনশুমারি, জিডিপি, মূল্যস্ফীতি",
+   "k": "official",
+   "at": [
+    "4/04-bd-jonosongkha",
+    "4/03-bd-orthoniti"
+   ]
+  },
+  {
+   "u": "http://bdlaws.minlaw.gov.bd/act-367.html",
+   "t": "বাংলাদেশের সংবিধান",
+   "d": "অনুচ্ছেদ ধরে মূল পাঠ",
+   "k": "official",
+   "at": [
+    "4/02-songbidhan"
+   ]
+  },
+  {
+   "u": "https://rd.gov.bd/",
+   "t": "নিবন্ধন অধিদপ্তর",
+   "d": "দলিল নিবন্ধনের নিয়ম ও ফি",
+   "k": "official",
+   "at": [
+    "5/06-sub-registrar"
+   ]
+  },
+  {
+   "u": "https://mof.gov.bd/",
+   "t": "অর্থ বিভাগ",
+   "d": "বাজেট ও অর্থনৈতিক সমীক্ষা",
+   "k": "official",
+   "at": [
+    "4/03-bd-orthoniti"
+   ]
+  },
+  {
+   "u": "https://petrobangla.org.bd/",
+   "t": "পেট্রোবাংলা",
+   "d": "বিজ্ঞপ্তি ও গ্যাস উৎপাদনের তথ্য",
+   "k": "official",
+   "at": [
+    "5/05-petrobangla-bcic"
+   ]
+  },
+  {
+   "u": "https://bcic.gov.bd/",
+   "t": "বিসিআইসি",
+   "d": "বিজ্ঞপ্তি ও কারখানার তথ্য",
+   "k": "official",
+   "at": [
+    "5/05-petrobangla-bcic"
+   ]
+  },
+  {
+   "u": "https://www.iba-du.edu/",
+   "t": "আইবিএ, ঢাকা বিশ্ববিদ্যালয়",
+   "d": "এমবিএ ভর্তি বিজ্ঞপ্তি",
+   "k": "official",
+   "at": [
+    "5/07-iba-mba"
+   ]
+  },
+  {
+   "u": "https://main.un.org/securitycouncil/en/content/current-members",
+   "t": "UN Security Council: Current Members",
+   "d": "অস্থায়ী সদস্যদের চলতি তালিকা",
+   "k": "official",
+   "at": [
+    "4/05-antorjatik-songothon"
+   ]
+  },
+  {
+   "u": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/",
+   "t": "All Nobel Prizes",
+   "d": "বছর ধরে সব বিজয়ী",
+   "k": "official",
+   "at": [
+    "4/07-bishwo-orthoniti"
+   ]
+  },
+  {
+   "u": "https://www.bssnews.net/",
+   "t": "বাসস",
+   "d": "সরকারি বার্তা সংস্থা",
+   "k": "official",
+   "at": [
+    "5/10-current-affairs"
+   ]
+  }
+ ],
+ "terms": {
+  "চর্যাপদ": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A6",
+  "শ্রীকৃষ্ণকীর্তন": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A7%8D%E0%A6%A3%E0%A6%95%E0%A7%80%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%A8",
+  "মঙ্গলকাব্য": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%8D%E0%A6%AF",
+  "মনসামঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+  "চণ্ডীমঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+  "অন্নদামঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%A6%E0%A6%BE%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+  "বৈষ্ণব পদাবলি": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%88%E0%A6%B7%E0%A7%8D%E0%A6%A3%E0%A6%AC_%E0%A6%AA%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%B2%E0%A6%BF",
+  "আলাওল": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%93%E0%A6%B2",
+  "সৈয়দ সুলতান": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6_%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8",
+  "শাহ মুহম্মদ সগীর": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%BE%E0%A6%B9_%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6_%E0%A6%B8%E0%A6%97%E0%A7%80%E0%A6%B0",
+  "ভারতচন্দ্র রায়": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%A4%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "মালাধর বসু": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%A7%E0%A6%B0_%E0%A6%AC%E0%A6%B8%E0%A7%81",
+  "কৃত্তিবাস ওঝা": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8_%E0%A6%93%E0%A6%9D%E0%A6%BE",
+  "কাশীরাম দাস": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%80%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%A6%E0%A6%BE%E0%A6%B8",
+  "দৌলত কাজী": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%8C%E0%A6%B2%E0%A6%A4_%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80",
+  "ফোর্ট উইলিয়াম কলেজ": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F_%E0%A6%89%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE_%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C",
+  "ঈশ্বরচন্দ্র বিদ্যাসাগর": "https://bn.wikipedia.org/wiki/%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0",
+  "মাইকেল মধুসূদন দত্ত": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%87%E0%A6%B2_%E0%A6%AE%E0%A6%A7%E0%A7%81%E0%A6%B8%E0%A7%82%E0%A6%A6%E0%A6%A8_%E0%A6%A6%E0%A6%A4%E0%A7%8D%E0%A6%A4",
+  "বঙ্কিমচন্দ্র চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "রবীন্দ্রনাথ ঠাকুর": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0",
+  "কাজী নজরুল ইসলাম": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80_%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2_%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE",
+  "জীবনানন্দ দাশ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A7%80%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6_%E0%A6%A6%E0%A6%BE%E0%A6%B6",
+  "মীর মশাররফ হোসেন": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%80%E0%A6%B0_%E0%A6%AE%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%B0%E0%A6%AB_%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8",
+  "দীনবন্ধু মিত্র": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%80%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81_%E0%A6%AE%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+  "প্যারীচাঁদ মিত্র": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6_%E0%A6%AE%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+  "শরৎচন্দ্র চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%B0%E0%A7%8E%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "মানিক বন্দ্যোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "বিভূতিভূষণ বন্দ্যোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A7%82%E0%A6%A4%E0%A6%BF%E0%A6%AD%E0%A7%82%E0%A6%B7%E0%A6%A3_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "সৈয়দ ওয়ালীউল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6_%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%89%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+  "শামসুর রাহমান": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%B8%E0%A7%81%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%A8",
+  "আল মাহমুদ": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A7%81%E0%A6%A6",
+  "মুনীর চৌধুরী": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%9A%E0%A7%8C%E0%A6%A7%E0%A7%81%E0%A6%B0%E0%A7%80",
+  "জহির রায়হান": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%B9%E0%A6%BF%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B9%E0%A6%BE%E0%A6%A8",
+  "ফররুখ আহমদ": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A6%B0%E0%A6%B0%E0%A7%81%E0%A6%96_%E0%A6%86%E0%A6%B9%E0%A6%AE%E0%A6%A6",
+  "সুফিয়া কামাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%AB%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2",
+  "আখতারুজ্জামান ইলিয়াস": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%96%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%9C%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B8",
+  "হুমায়ূন আহমেদ": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A7%81%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%82%E0%A6%A8_%E0%A6%86%E0%A6%B9%E0%A6%AE%E0%A7%87%E0%A6%A6",
+  "সেলিম আল দীন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%AE_%E0%A6%86%E0%A6%B2_%E0%A6%A6%E0%A7%80%E0%A6%A8",
+  "হাসান আজিজুল হক": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%86%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%81%E0%A6%B2_%E0%A6%B9%E0%A6%95",
+  "বেগম রোকেয়া": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%97%E0%A6%AE_%E0%A6%B0%E0%A7%8B%E0%A6%95%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+  "মুহম্মদ শহীদুল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6_%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%E0%A7%81%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+  "সুনীতিকুমার চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BE%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+  "বাংলা একাডেমি": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A6%BF",
+  "কল্লোল যুগ": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%B2_%E0%A6%AF%E0%A7%81%E0%A6%97",
+  "সবুজপত্র": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%AC%E0%A7%81%E0%A6%9C%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+  "সওগাত": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%A4",
+  "পুণ্ড্র": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%A8",
+  "বরেন্দ্র": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0",
+  "হরিকেল": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2",
+  "সমতট": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%AE%E0%A6%A4%E0%A6%9F",
+  "বঙ্গ": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97",
+  "মহাস্থানগড়": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%A1%E0%A6%BC",
+  "ময়নামতি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%A4%E0%A6%BF",
+  "পাহাড়পুর": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A7%8C%E0%A6%A6%E0%A7%8D%E0%A6%A7_%E0%A6%AC%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B0",
+  "উয়ারী-বটেশ্বর": "https://bn.wikipedia.org/wiki/%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A7%80-%E0%A6%AC%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0",
+  "শশাঙ্ক": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%B6%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%95",
+  "বখতিয়ার খলজি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6_%E0%A6%AC%E0%A6%96%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0_%E0%A6%96%E0%A6%B2%E0%A6%9C%E0%A6%BF",
+  "আলাউদ্দিন হোসেন শাহ": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8_%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8_%E0%A6%B6%E0%A6%BE%E0%A6%B9",
+  "বারো ভূঁইয়া": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%8B_%E0%A6%AD%E0%A7%82%E0%A6%81%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+  "ঈসা খান": "https://bn.wikipedia.org/wiki/%E0%A6%88%E0%A6%B6%E0%A6%BE_%E0%A6%96%E0%A6%BE%E0%A6%81",
+  "মুর্শিদকুলী খান": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%B6%E0%A6%BF%E0%A6%A6%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A6%BF_%E0%A6%96%E0%A6%BE%E0%A6%81",
+  "সিরাজউদ্দৌলা": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%8C%E0%A6%B2%E0%A6%BE",
+  "পলাশীর যুদ্ধ": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%B2%E0%A6%BE%E0%A6%B6%E0%A7%80%E0%A6%B0_%E0%A6%AF%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7",
+  "চিরস্থায়ী বন্দোবস্ত": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BF%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A4",
+  "ছিয়াত্তরের মন্বন্তর": "https://bn.wikipedia.org/wiki/%E0%A6%9B%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0",
+  "ফরায়েজি আন্দোলন": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C%E0%A6%BF_%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%B2%E0%A6%A8",
+  "তিতুমীর": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A7%81%E0%A6%AE%E0%A7%80%E0%A6%B0",
+  "হাজী শরীয়তুল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+  "লাহোর প্রস্তাব": "https://bn.wikipedia.org/wiki/%E0%A6%B2%E0%A6%BE%E0%A6%B9%E0%A7%8B%E0%A6%B0_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC",
+  "ভাষা আন্দোলন": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AD%E0%A6%BE%E0%A6%B7%E0%A6%BE_%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%B2%E0%A6%A8",
+  "যুক্তফ্রন্ট": "https://bn.wikipedia.org/wiki/%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%9F",
+  "আগরতলা ষড়যন্ত্র মামলা": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%97%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE_%E0%A6%B7%E0%A6%A1%E0%A6%BC%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%AE%E0%A6%B2%E0%A6%BE",
+  "মুজিবনগর সরকার": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0",
+  "অপারেশন সার্চলাইট": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9A%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F",
+  "বীরশ্রেষ্ঠ": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%80%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B7%E0%A7%8D%E0%A6%A0",
+  "মুক্তিবাহিনী": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A8%E0%A7%80",
+  "জাতীয় স্মৃতিসৌধ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7",
+  "কেন্দ্রীয় শহীদ মিনার": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6_%E0%A6%AE%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B0",
+  "সুন্দরবন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8",
+  "সেন্ট মার্টিন দ্বীপ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F_%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8_%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA",
+  "চলন বিল": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%B2%E0%A6%A8_%E0%A6%AC%E0%A6%BF%E0%A6%B2",
+  "কাপ্তাই বাঁধ": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7",
+  "পদ্মা সেতু": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE_%E0%A6%B8%E0%A7%87%E0%A6%A4%E0%A7%81",
+  "চট্টগ্রাম বন্দর": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0",
+  "মোংলা বন্দর": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0",
+  "চাকমা": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%AE%E0%A6%BE",
+  "মারমা": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A6%BE",
+  "সাঁওতাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%81%E0%A6%93%E0%A6%A4%E0%A6%BE%E0%A6%B2",
+  "গারো": "https://bn.wikipedia.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8B",
+  "খাসিয়া": "https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+  "জাতিসংঘ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A6%82%E0%A6%98",
+  "সার্ক": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3_%E0%A6%8F%E0%A6%B6%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%86%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%B2%E0%A6%BF%E0%A6%95_%E0%A6%B8%E0%A6%B9%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE",
+  "আসিয়ান": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8",
+  "বিশ্ব বাণিজ্য সংস্থা": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC_%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF_%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE",
+  "এশীয় উন্নয়ন ব্যাংক": "https://bn.wikipedia.org/wiki/%E0%A6%8F%E0%A6%B6%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%AF%E0%A6%BC%E0%A6%A8_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95",
+  "ন্যাটো": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9F%E0%A7%8B",
+  "ইউরোপীয় ইউনিয়ন": "https://bn.wikipedia.org/wiki/%E0%A6%87%E0%A6%89%E0%A6%B0%E0%A7%8B%E0%A6%AA%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%A8",
+  "আন্তর্জাতিক আদালত": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95_%E0%A6%AC%E0%A6%BF%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%86%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%A4",
+  "ব্রিকস": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%8D%E2%80%8C%E0%A6%B8",
+  "বিমসটেক": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%B8%E0%A6%9F%E0%A7%87%E0%A6%95",
+  "ওপেক": "https://bn.wikipedia.org/wiki/%E0%A6%93%E0%A6%AA%E0%A7%87%E0%A6%95",
+  "জেনেভা কনভেনশন": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%87%E0%A6%AD%E0%A6%BE_%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8",
+  "প্যারিস চুক্তি": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%B8_%E0%A6%9A%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF",
+  "সুয়েজ খাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C_%E0%A6%96%E0%A6%BE%E0%A6%B2",
+  "পানামা খাল": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%BE_%E0%A6%96%E0%A6%BE%E0%A6%B2",
+  "মুদ্রাস্ফীতি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%AB%E0%A7%80%E0%A6%A4%E0%A6%BF",
+  "মোট দেশজ উৎপাদন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A7%82%E0%A6%B2_%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%80%E0%A6%A3_%E0%A6%89%E0%A7%8E%E0%A6%AA%E0%A6%BE%E0%A6%A6%E0%A6%A8",
+  "সালোকসংশ্লেষণ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%B8%E0%A6%82%E0%A6%B6%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%B7%E0%A6%A3",
+  "ট্রানজিস্টর": "https://bn.wikipedia.org/wiki/%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B0",
+  "অর্ধপরিবাহী": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%80",
+  "ট্রান্সফরমার": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%95",
+  "ডিএনএ": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BF%E0%A6%8F%E0%A6%A8%E0%A6%8F",
+  "হিমোগ্লোবিন": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BF%E0%A6%AE%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%AC%E0%A6%BF%E0%A6%A8",
+  "ওজোন স্তর": "https://bn.wikipedia.org/wiki/%E0%A6%93%E0%A6%9C%E0%A7%8B%E0%A6%A8_%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%B0",
+  "ব্লকচেইন": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A6%95%E0%A6%9A%E0%A7%87%E0%A6%87%E0%A6%A8",
+  "কৃত্রিম বুদ্ধিমত্তা": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE_%E0%A6%AC%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%AE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE",
+  "অপারেটিং সিস্টেম": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%82_%E0%A6%B8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%AE",
+  "সুশাসন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%B6%E0%A6%BE%E0%A6%B8%E0%A6%A8"
+ }
+}

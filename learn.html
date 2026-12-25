@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1a1f">
+<meta name="description" content="চাকরির পরীক্ষার পাঁচ বই: পড়া, শোনা, চর্চা, রিভিশন ও মডেল টেস্ট।">
+<link rel="stylesheet" href="gate.css?v=2"><link rel="preload" as="image" href="assets/case/row-a.webp">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<title>MathMinistration পাঠাগার</title><link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+<script src="firebase-config.js?v=15" defer></script><script>window.AG_PAGE={fast:true,id:'books-hub',title:'পাঁচ বইয়ের পাঠাগার',all:true};</script>
+<script src="study-catalog.js?v=21" defer></script><script src="shared-progress.js?v=20" defer></script><script src="cloud-records.js?v=16" defer></script><script src="progress-merge.js?v=1" defer></script><script src="progress-store.js?v=19" defer></script><script src="library/vault.js?v=1" defer></script><script src="auth-gate.js?v=20" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="library/library.css?v=13">
+<script src="assets/vendor/katex/katex.min.js" defer></script><script src="library/core.js?v=2" defer></script><script src="library/clip-player.js?v=2" defer></script><script src="library/quiz.js?v=2" defer></script><script src="library/reader.js?v=6" defer></script><script src="library/app.js?v=12" defer></script><script src="library/visitor.js?v=1" defer></script>
+</head>
+<body>
+<div id="ag-overlay" class="gate"><span class="gate-door l"></span><span class="gate-door r"></span><div id="ag-box"><div class="gate-load" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>পাঠাগারের দরজা খোলা হচ্ছে…</p></div></div></div><a class="skip" href="#view">মূল লেখায় যান</a>
+<div class="ambient" aria-hidden="true"></div>
+<header class="top">
+<a class="brand" href="index.html" title="ড্যাশবোর্ড"><img src="assets/brand.svg" width="36" height="36" alt=""><span>MathMinistration<small>পথিক রায়</small></span></a>
+<nav class="nav" aria-label="প্রধান">
+<a href="#/" data-nav=""><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3"/></svg><span>বই</span></a>
+<a href="#/tests" data-nav="tests"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 3"/></svg><span>টেস্ট</span></a>
+<a href="#/revise" data-nav="revise"><svg viewBox="0 0 24 24"><path d="M20 7a8 8 0 0 0-14-2L3 8 M3 3v5h5 M4 17a8 8 0 0 0 14 2l3-3 M16 16h5v5"/></svg><span>রিভিশন</span></a>
+<a href="#/syllabus" data-nav="syllabus"><svg viewBox="0 0 24 24"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01"/></svg><span>সিলেবাস</span></a>
+<a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24"><path d="m12 3 3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z"/></svg><span>নোট</span></a>
+<a href="#/links" data-nav="links" class="wide"><svg viewBox="0 0 24 24"><path d="M14 3h7v7 M21 3l-9 9 M10 3H4v17h17v-6"/></svg><span>লিংক</span></a>
+</nav>
+<div class="acts"><a class="ib" href="#/search" aria-label="খুঁজুন" title="খুঁজুন ( / )"><svg viewBox="0 0 24 24"><path d="M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></a><button class="ib" data-act="look" aria-label="অক্ষর ও রং" title="অক্ষর ও রং"><svg viewBox="0 0 24 24"><path d="M4 19 9 5l5 14 M6 14h6 M15 19l3-8 3 8 M16 16h4"/></svg></button><button class="ib" data-act="account" aria-label="অ্যাকাউন্ট" title="অ্যাকাউন্ট"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg></button></div>
+</header>
+<main id="view" tabindex="-1"><p class="loading">পাঠাগার খোলা হচ্ছে…</p></main>
+<div id="player" role="region" aria-label="পড়ে শোনানো" hidden></div>
+<div id="toast" role="status"></div>
+<dialog id="look"><button class="ib x" data-act="close" aria-label="বন্ধ">✕</button><h2>অক্ষর ও রং</h2><div id="look-body"></div></dialog>
+<dialog id="info"><button class="ib x" data-act="close" aria-label="বন্ধ">✕</button><div id="info-body"></div></dialog>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>

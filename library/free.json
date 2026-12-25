@@ -1,0 +1,10 @@
+{
+  "about": "Chapters a visitor can read without signing in: one per volume. Change an id here to change the free chapter; ids are the part after #/ in a lesson's address.",
+  "chapters": [
+    "1/02-shobdo-gothon",
+    "2/06-corrections",
+    "3/03-anupat",
+    "4/13-ict",
+    "5/01-bcs"
+  ]
+}
