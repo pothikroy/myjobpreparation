@@ -32,7 +32,7 @@ const markQ=id=>{const on=rows()[id]?.[C.MARK]===1;S.edit('rows',r=>{const x=r[i
 const isMark=id=>rows()[id]?.[C.MARK]===1;
 
 /* ---------- content, kept in the browser cache so a weak connection does not stop reading ---------- */
-let REV='',IX=null,CH={},order=[],QI=null,media={covers:{},clips:[]},RES={links:[],terms:{}},SYL=[];const got=new Map();
+let MOREQ={},REV='',IX=null,CH={},order=[],QI=null,media={covers:{},clips:[]},RES={links:[],terms:{}},SYL=[];const got=new Map();
 const BASE=new URL('.',document.baseURI).href;let CACHE='jp-books-0';
 function data(url,opt={}){
  if(!opt.fresh&&got.has(url))return got.get(url);
@@ -72,7 +72,7 @@ const opening=t=>`<div class="opening" role="status"><span class="obook" aria-hi
 const may=id=>window.Visitor?.on?Visitor.may(id):true,chapter=id=>may(id)?data(`content/v${id}.json`):Promise.reject(new Error('members only'));
 const bank=id=>IX.bank[id]&&may(id)?data(`content/bank/${id}.json`).catch(()=>[]):Promise.resolve([]);
 const cards=async id=>{const c=CH[id];if(!may(id))return[];const[a,b]=await Promise.all([c.nc?data(`content/v${id}.cards.json`).catch(()=>[]):[],IX.bank[id]?.c?data(`content/bank/${id}.cards.json`).catch(()=>[]):[]]);return[...a,...b]};
-async function qindex(){if(QI)return QI;const j=await data('content/qindex.json');QI={q:new Map,c:new Map,by:{}};for(const id in j){const[a,b,k]=j[id].map(s=>s?s.split(' '):[]);QI.by[id]={book:a,bank:b,cards:k};for(const x of a)QI.q.set(x,id);for(const x of b)QI.q.set(x,id);for(const x of k)QI.c.set(x,id)}return QI}
+async function qindex(){if(QI)return QI;const j={...await data('content/qindex.json'),...MOREQ};QI={q:new Map,c:new Map,by:{}};for(const id in j){const[a,b,k]=j[id].map(s=>s?s.split(' '):[]);QI.by[id]={book:a,bank:b,cards:k};for(const x of a)QI.q.set(x,id);for(const x of b)QI.q.set(x,id);for(const x of k)QI.c.set(x,id)}return QI}
 async function questions(ids){const qi=await qindex(),want=new Set(ids),chs=new Set(ids.map(i=>qi.q.get(i)).filter(Boolean)),out=new Map;await Promise.all([...chs].map(async c=>{const need=ids.some(i=>i[0]==='L'&&qi.q.get(i)===c);for(const q of[...(await chapter(c)).q,...(need?await bank(c):[])])if(want.has(q.id))out.set(q.id,{...q,ch:c})}));return ids.map(i=>out.get(i)).filter(Boolean)}
 
 /* ---------- small interface parts ---------- */
@@ -147,7 +147,7 @@ function jumps(refs){
 function syllabus(e='BCS'){
  const pick=`<div class="chips pickx">${Object.entries(MAP?.exams.S52?{...EXAMS,S52:SHORT[6]}:EXAMS).map(([k,t])=>`<a href="#/syllabus/${k}" ${k===e?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;let body='';
  const line=(t,all,m)=>{const whole=all.filter(([c])=>c.length<2).map(([c])=>c),refs=all.filter(([c])=>CH[c]).flatMap(([c,s])=>s?[[c,s]]:real(CH[c]).map(x=>[c,x.id])),prog=[...refs,...whole.flatMap(v=>chapters(v).flatMap(c=>real(c).map(x=>[c.id,x.id])))],[r,n]=[prog.filter(([c,s])=>isRead(c,s)).length,prog.length];return`<li class="syl"><details><summary><span>${esc(t)}<small class="where">খণ্ড ${[...new Set(all.map(([c])=>c[0]))].sort().map(bn).join(', ')}</small></span>${m?`<em>${bn(m)}</em>`:''}${bar(r,n,'পড়া')}<small>${num(r)}/${num(n)}</small></summary><ul>${whole.map(v=>`<li><a href="#/${v}"><span>${volname(v)}: ${esc(vol(v).t)} (সব অধ্যায়)</span></a></li>`).join('')}${refs.map(([c,s])=>{const x=CH[c]?.sec.find(z=>z.id===s);return x?`<li><a href="#/${c}/${s}">${isRead(c,s)?ic('check'):''}<span>${x.n?esc(x.n)+' ':''}${esc(x.t)}</span>${vtag(c,s)}</a></li>`:''}).join('')}</ul></details></li>`};
- const tables=(MAP?.exams[e]||[]).filter(t=>e!=='BCS'||/লিখিত/.test(t.t)).map(t=>`<section class="block"><h2>${esc(t.t)}</h2><p class="sub">৫ম খণ্ডের ছক, লাইন ধরে। লাইনে চাপলে প্রতিটি পাঠের লিংক আর বইয়ের পৃষ্ঠা দেখাবে। <a href="#/${t.s}">পুরো ছক</a></p><ul class="lines">${t.l.map(l=>line(l.t,l.r)).join('')}</ul></section>`).join('');
+ const tables=(MAP?.exams[e]||[]).filter(t=>e!=='BCS'||/লিখিত/.test(t.t)).map(t=>`<section class="block"><h2>${esc(t.t)}</h2><p class="sub">${e==='S52'?'এই বইয়ের':'৫ম খণ্ডের'} ছক, লাইন ধরে। লাইনে চাপলে প্রতিটি পাঠের লিংক আর বইয়ের পৃষ্ঠা দেখাবে। <a href="#/${t.s}">পুরো ছক</a></p><ul class="lines">${t.l.map(l=>line(l.t,l.r)).join('')}</ul></section>`).join('');
  if(e==='BCS'&&SYL.length)body=`<p class="sub">বিপিএসসির প্রিলিমিনারি সিলেবাস (২০০ নম্বর), লাইন ধরে। ডানের সংখ্যা নম্বর।</p>`+SYL.map(g=>`<section class="block"><h2>${esc(g.g)} <small>${bn(g.m)} নম্বর</small></h2><ul class="lines">${g.l.map(l=>line(l.t,l.r,l.m)).join('')}</ul></section>`).join('')+`<section class="block"><h2>লিখিত পরীক্ষা <small>৯০০ নম্বর</small></h2><p class="sub">আলাদা লিখিত অধ্যায়; বাকি লিখিত অংশ প্রতিটি অধ্যায়ের ভেতরেই আছে (বইয়ের “লিখিত” পাতা দেখুন)।</p><ul class="lines">${order.filter(c=>c.v<5&&c.part==2&&real(c).some(s=>weight(s,'BCS'))).map(c=>line(SHORT[c.v]+' · '+c.t,real(c).filter(s=>weight(s,'BCS')).map(s=>[c.id,s.id]))).join('')}</ul></section>`;
  else if(EXAMS[e])body=`<p class="sub">${EXAMS[e]} পরীক্ষার জন্য প্রতিটি অধ্যায়ের পাঠ, গুরুত্ব অনুযায়ী।</p>`+[3,2,1].map(w=>{const cs=order.filter(c=>c.v<5).map(c=>[c,real(c).filter(s=>weight(s,e)===w)]).filter(x=>x[1].length);return cs.length?`<section class="block"><h2>${['','মাঝে মাঝে আসে','নিয়মিত আসে','সবচেয়ে বেশি আসে'][w]} ${stars(w)}</h2><ul class="lines">${cs.map(([c,l])=>line(SHORT[c.v]+' · '+c.t,l.map(s=>[c.id,s.id]))).join('')}</ul></section>`:''}).join('');
  return`${crumbs([['সিলেবাস']])}<header class="lead"><h1>সিলেবাসে কোথায় আছি</h1></header>${pick}${e==='BCS'?body+tables:tables+body}`}
@@ -224,7 +224,7 @@ const shelf=meta();shelf.catch(()=>{});                       // starts while th
 async function start(){
  try{
   look();let b;[IX,b,media,RES,SYL]=await shelf;IX.bank=b;ov={s:0};REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
-  if(IX.more&&!window.Visitor?.on)try{const more=await data('content/more.json');more.forEach(v=>SHORT[v.v]=v.t);IX.vols.push(...more)}catch(e){console.warn('More volumes:',e.message)}   // books that only members see at all
+  if(window.Visitor?.on)IX.vols=IX.vols.filter(v=>v.v<6);else if(IX.more)try{const more=await data('content/more.json');more.forEach(v=>{SHORT[v.v]=v.t;Object.assign(MOREQ,v.qi)});IX.vols.push(...more)}catch(e){console.warn('More volumes:',e.message)}   // books that only members see at all
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}
   // older apps' records join as soon as they are read; a slow line does not hold the shelf back
