@@ -1,4 +1,4 @@
-/* The five-book library: routing, shelves, hubs, saved records, search. Reading is in reader.js, questions and tests in quiz.js. */
+/* The book library: routing, shelves, hubs, saved records, search. Reading is in reader.js, questions and tests in quiz.js. */
 (function(){
 'use strict';
 const C=window.LibraryCore,$=s=>document.querySelector(s),main=$('#view');
@@ -7,8 +7,8 @@ const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),num=
 const P={book:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3',home:'m3 10 9-7 9 7 M5 9v12h14V9 M9 21v-7h6v7',quiz:'M9 4h11v16H4V9z M9 4v5H4 M8 13l2.5 2.5L16 11',repeat:'M20 7a8 8 0 0 0-14-2L3 8 M3 3v5h5 M4 17a8 8 0 0 0 14 2l3-3 M16 16h5v5',list:'M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01',link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',play:'M7 4l13 8-13 8z',pause:'M8 5v14 M16 5v14',stop:'M6 6h12v12H6z',star:'m12 3 3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z',note:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5',check:'m5 12 4 4 10-10',close:'M6 6l12 12 M18 6 6 18',back:'M20 12H4 M10 6l-6 6 6 6',next:'M4 12h16 M14 6l6 6-6 6',type:'M4 19 9 5l5 14 M6 14h6 M15 19l3-8 3 8 M16 16h4',user:'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-2a8 8 0 0 1 16 0v2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 3',out:'M14 3h7v7 M21 3l-9 9 M10 3H4v17h17v-6',pen:'M4 20l4-1L20 7l-3-3L5 16z',film:'M3 5h18v14H3z M10 9l5 3-5 3z',down:'M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5',sound:'M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12',flag:'M5 21V4h13l-3 4 3 4H5'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]||P.book}"/></svg>`;
 const EXAMS={BCS:'বিসিএস',BB:'বাংলাদেশ ব্যাংক এডি',BANK:'ব্যাংক এসও',NSI:'এনএসআই',PETRO:'পেট্রোবাংলা',BCIC:'বিসিআইসি',SR:'সাব-রেজিস্ট্রার',IBA:'আইবিএ এমবিএ'};
-const DEEP={1:'#094944',2:'#102D7D',3:'#472189',4:'#763605',5:'#750B25'}; // the covers' dark shades (books/covers/README.md)
-const TONE={1:172,2:222,3:265,4:27,5:345},SHORT={1:'বাংলা',2:'English',3:'গণিত ও মানসিক দক্ষতা',4:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি',5:'পরীক্ষাভিত্তিক'};
+const DEEP={1:'#094944',2:'#102D7D',3:'#472189',4:'#763605',5:'#750B25',6:'#0B4A6F'}; // the covers' dark shades (books/covers/README.md)
+const TONE={1:172,2:222,3:265,4:27,5:345,6:201},SHORT={1:'বাংলা',2:'English',3:'গণিত ও মানসিক দক্ষতা',4:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি',5:'পরীক্ষাভিত্তিক',6:'৫২তম বিশেষ বিসিএস'};
 const LEGEND={1:'৪৪বি = ৪৪তম বিসিএস · বাব্যাং = বাংলাদেশ ব্যাংক · ব্যাংক = অন্য ব্যাংক · সাবরে = সাব-রেজিস্ট্রার · পিএসসি = অন্য পিএসসি পরীক্ষা · শিক্ষক = শিক্ষক নিবন্ধন · বিশ্ববি = বিশ্ববিদ্যালয় ভর্তি · ★ = তিন বা তার বেশি পরীক্ষায় এসেছে · — = আগে আসেনি, তবে আসার মতো',2:'BCS 44 = 44th BCS · BB = Bangladesh Bank · Bank = other bank · Petro = Petrobangla and gas companies · SR = Sub-Registrar · Govt = PSC and ministry tests · Teach = teacher registration · Univ = university admission · Bank 3 = three bank papers · ★ = asked in 3+ exams · – = standard item, not found in a tagged paper'};
 LEGEND[3]=LEGEND[4]='বিসিএস ৪৪ = ৪৪তম বিসিএস · বাব্যাং = বাংলাদেশ ব্যাংক · ব্যাংক = অন্য ব্যাংক · পেট্রো = পেট্রোবাংলা ও গ্যাস কোম্পানি · সাবরে = সাব-রেজিস্ট্রার · সরকারি = পিএসসি ও মন্ত্রণালয়ের পরীক্ষা · শিক্ষক = শিক্ষক নিবন্ধন ও প্রাথমিক · বিশ্ববি = বিশ্ববিদ্যালয় ভর্তি · ব্যাংক ২ = দুটি ব্যাংকের প্রশ্নে · ★ = তিন বা তার বেশি পরীক্ষায় এসেছে · — = আগে আসেনি, তবে আসার মতো';
 
@@ -66,7 +66,7 @@ const kept=async u=>{try{return!!await(await caches.open(CACHE)).match(BASE+u)}c
 const store=async u=>{const r=await fetch(BASE+u+'?v='+REV);if(r.ok)await(await caches.open(CACHE)).put(BASE+u,r)};
 let busy=0;
 /* a finger or mouse on a chapter link is reason enough to start fetching it */
-const near=e=>{const m=e.target.closest?.('a[href^="#/"]')?.getAttribute('href').match(/^#\/([1-5]\/[\w-]+)/);if(m&&CH[m[1]])chapter(m[1]).catch(()=>{})};
+const near=e=>{const m=e.target.closest?.('a[href^="#/"]')?.getAttribute('href').match(/^#\/([1-6]\/[\w-]+)/);if(m&&CH[m[1]])chapter(m[1]).catch(()=>{})};
 document.addEventListener('pointerdown',near,{passive:true});document.addEventListener('pointerover',near,{passive:true});
 const opening=t=>`<div class="opening" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>${esc(t)}</p></div>`;
 const may=id=>window.Visitor?.on?Visitor.may(id):true,chapter=id=>may(id)?data(`content/v${id}.json`):Promise.reject(new Error('members only'));
@@ -89,7 +89,7 @@ document.fonts?.addEventListener('loadingdone',fitSoon);addEventListener('resize
 const bar=(v,t,l)=>`<span class="bar" role="img" aria-label="${esc(l||'')} ${bn(Math.round(t?v/t*100:0))}%"><i style="width:${t?Math.min(100,v/t*100):0}%"></i></span>`;
 const secKey=(c,s)=>c+'#'+s;
 const isRead=(c,s)=>!!S.get('read')[secKey(c,s)];
-const real=c=>c.sec.filter(s=>s.n||c.id[0]==='5');
+const real=c=>c.sec.filter(s=>s.n||c.id[0]>4);
 const readOf=c=>{const s=real(c);return[s.filter(x=>isRead(c.id,x.id)).length,s.length]};
 const sum=(cs,f)=>cs.reduce((a,c)=>{const[x,y]=f(c);return[a[0]+x,a[1]+y]},[0,0]);
 const vol=v=>IX.vols.find(x=>x.v==v),chapters=v=>vol(v).parts.flatMap(p=>p.ch);
@@ -99,7 +99,7 @@ const stars=n=>n?`<span class="hot h${n}" title="এই পরীক্ষায
 const dueIds=()=>{const r=rows(),k=S.get('cards');return{q:Object.keys(r).filter(i=>C.isDue(r[i])),c:Object.keys(k).filter(i=>C.isDue(k[i]))}};
 const wrongIds=()=>{const r=rows();return Object.keys(r).filter(i=>C.isWrong(r[i]))};
 function bookCover(v,big){const b=vol(v),img=media.covers?.[v],[r,t]=sum(chapters(v),readOf);
- return`<a class="tome ${big?'big':''}" style="--tone:${TONE[v]};--deep:${DEEP[v]}" href="#/${v}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="tome-no">খণ্ড ${bn(v)}</span><span class="tome-t">${esc(b.t)}</span><span class="tome-e">${esc(b.en)}</span>`}<span class="tome-foot">${r?`পড়া ${num(r)}/${num(t)}`:num(t)+'টি পাঠ'}</span></a>`}
+ return`<a class="tome ${big?'big':''}" style="--tone:${TONE[v]};--deep:${DEEP[v]}" href="#/${v}">${img?`<img ${v>5?`data-vsrc="${esc(img)}"`:`src="${esc(img)}"`} alt="" loading="lazy">`:`<span class="tome-no">খণ্ড ${bn(v)}</span><span class="tome-t">${esc(b.t)}</span><span class="tome-e">${esc(b.en)}</span>`}<span class="tome-foot">${r?`পড়া ${num(r)}/${num(t)}`:num(t)+'টি পাঠ'}</span></a>`}
 const crumbs=l=>`<nav class="crumbs" aria-label="অবস্থান"><a href="#/">পাঠাগার</a>${l.map(([t,h])=>`<span>›</span>${h?`<a href="${h}">${esc(t)}</a>`:`<b>${esc(t)}</b>`}`).join('')}</nav>`;
 const examPick=()=>`<label class="pick">${ic('flag')}<span class="sr">পরীক্ষা বাছাই</span><select id="exam-pick"><option value="">সব পরীক্ষা</option>${Object.entries(EXAMS).map(([k,t])=>`<option value="${k}" ${exam()===k?'selected':''}>${t}</option>`).join('')}</select></label>`;
 
@@ -107,7 +107,7 @@ const examPick=()=>`<label class="pick">${ic('flag')}<span class="sr">পরী�
 function home(){
  const d=dueIds(),w=wrongIds().length,last=S.get('prefs').last,run=S.get('run'),lc=last&&CH[last.c],q=rows(),done=Object.values(q).filter(r=>r[0]).length;
  const cont=lc?`<a class="cta" href="#/${last.c}${last.s?'/'+last.s:''}">${ic('play')}<span><small>যেখানে থেমেছিলেন</small>${esc(lc.t)}${last.t?' · '+esc(last.t):''}</span></a>`:`<a class="cta" href="#/1/01-dhoni-borno-banan">${ic('play')}<span><small>শুরু করুন</small>প্রথম অধ্যায় থেকে</span></a>`;
- return`<header class="lead"><div><h1>পাঁচ বইয়ের পাঠাগার</h1><p>পড়ুন, শুনুন, প্রশ্ন করুন, ভুলগুলো আবার দেখুন।</p></div>${examPick()}</header>
+ return`<header class="lead"><div><h1>${['','','','','','পাঁচ','ছয়'][IX.vols.length]||''} বইয়ের পাঠাগার</h1><p>পড়ুন, শুনুন, প্রশ্ন করুন, ভুলগুলো আবার দেখুন।</p></div>${examPick()}</header>
  ${run?`<a class="notice" href="#/run">${ic('clock')}<span>একটি পরীক্ষা চলছে: <b>${esc(run.title)}</b></span><span class="go">ফিরে যান ${ic('next')}</span></a>`:''}
  <section class="shelfbox"><div class="tomes">${IX.vols.map(v=>bookCover(v.v)).join('')}</div></section>
  <div class="row3">${cont}
@@ -131,16 +131,25 @@ function hub(v,tab=''){
   return`<li style="--deep:${DEEP[v]}" class="${e&&v<5&&!ex?'dim':''}"><a class="ch" href="#/${c.id}"><span class="no">${esc(c.n)}</span><span class="cht"><b>${esc(c.t)}</b><small>${num(real(c).length)} পাঠ · ${num(c.nq+(IX.bank[c.id]?.n||0))} প্রশ্ন${e&&ex?` · ${EXAMS[e]}-এর ${num(ex)} পাঠ`:''}</small>${bar(r,t,'পড়া')}</span>${stars(top)}</a>
   <details><summary>পাঠগুলো</summary><ul>${c.sec.map(s=>`<li class="${e&&s.x&&v<5&&!weight(s,e)?'dim':''}"><a href="#/${c.id}/${s.id}">${isRead(c.id,s.id)?ic('check'):''}<span>${s.n?esc(s.n)+' ':''}${esc(s.t)}</span></a>${stars(weight(s,e))}</li>`).join('')}</ul></details></li>`}).join('')}</ol></section>`).join('')}
 function written(v){
- const out=vol(v).parts.map((p,i)=>p.ch.map(c=>{const all=(p.p==2||v==5)?null:c.sec.flatMap(s=>(s.w||[]).map(w=>[...[].concat(w),s.id]));if(all&&!all.length)return'';
+ const out=vol(v).parts.map((p,i)=>p.ch.map(c=>{const all=(p.p==2||v>4)?null:c.sec.flatMap(s=>(s.w||[]).map(w=>[...[].concat(w),s.id]));if(all&&!all.length)return'';
   const items=all?all.map(([t,h,s])=>[t,`#/${c.id}/${s}/${h}`]):c.sec.filter(s=>v<5||/লিখিত|written|মক|ভাইভা/i.test(s.t+c.t)).map(s=>[s.t,`#/${c.id}/${s.id}`]);
   return items.length?`<section class="block"><h2><a href="#/${c.id}">${esc(c.t)}</a></h2><ul class="lines">${items.map(([t,h])=>`<li><a href="${h}"><b>${esc(t)}</b></a>${S.get('notes')['w:'+h.slice(2)]?`<small class="tag">খসড়া আছে</small>`:''}</li>`).join('')}</ul></section>`:''}).join('')).join('');
  return`<p class="sub">প্রতিটি লিখিত অংশে আগে নিজে লিখুন (খসড়া সংরক্ষিত থাকে), তারপর আদর্শ উত্তর মেলান।</p>${out||'<p class="empty">এই খণ্ডে আলাদা লিখিত অংশ নেই।</p>'}`}
+/* where each syllabus line is taught, from tools/books/syllabus.cjs; members only. Without it the lists still work, only the pages and the exam tables are missing. */
+let MAP=null;const linemap=()=>may('5/02-bb-ad')?data('content/syllabus.json').then(m=>MAP=m,()=>null):Promise.resolve(null);
+const pageOf=(c,s)=>{const p=MAP?.pages[s?c+'/'+s:c];return p?bn(p[0])+(p[1]>p[0]?'–'+bn(p[1]):''):''},vtag=(c,s)=>{const p=pageOf(c,s);return`<small class="where">খণ্ড ${bn(c[0])}${p?` · পৃ. ${p}`:''}</small>`};
+/* the same links as small numbered buttons, under the line in the chapter itself */
+function jumps(refs){
+ const by=[];for(const[c,s]of refs){const k=c.length>1?c:'v'+c,o=by.find(x=>x.k===k)||(by.push({k,c,l:[]}),by.at(-1));if(s)o.l.push(s)}
+ return`<div class="sx" aria-label="সরাসরি পাঠে যান">${by.map(({k,c,l})=>{if(k[0]==='v')return`<p><a class="xc" href="#/${c}">খণ্ড ${bn(c)}: ${esc(SHORT[c])}</a></p>`;const ch=CH[c];
+  return ch?`<p><a class="xc" href="#/${c}">খণ্ড ${bn(c[0])}: ${esc(ch.t)}</a>${l.map(s=>{const x=ch.sec.find(z=>z.id===s),p=pageOf(c,s);return x?`<a class="xs" href="#/${c}/${s}" title="${esc(x.t)}${p?` (পৃ. ${p})`:''}" aria-label="${esc(x.n+' '+x.t)}">${esc(x.n)}</a>`:''}).join('')}</p>`:''}).join('')}</div>`}
 function syllabus(e='BCS'){
- const pick=`<div class="chips pickx">${Object.entries(EXAMS).map(([k,t])=>`<a href="#/syllabus/${k}" ${k===e?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;let body;
- const line=(t,all,m)=>{const refs=all.flatMap(([c,s])=>s?[[c,s]]:real(CH[c]).map(x=>[c,x.id])),[r,n]=[refs.filter(([c,s])=>isRead(c,s)).length,refs.length];return`<li class="syl"><details><summary><span>${esc(t)}</span>${m?`<em>${bn(m)}</em>`:''}${bar(r,n,'পড়া')}<small>${num(r)}/${num(n)}</small></summary><ul>${refs.map(([c,s])=>{const x=CH[c]?.sec.find(z=>z.id===s);return x?`<li><a href="#/${c}/${s}">${isRead(c,s)?ic('check'):''}<span>${esc(x.t)}</span></a></li>`:''}).join('')}</ul></details></li>`};
+ const pick=`<div class="chips pickx">${Object.entries(MAP?.exams.S52?{...EXAMS,S52:SHORT[6]}:EXAMS).map(([k,t])=>`<a href="#/syllabus/${k}" ${k===e?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;let body='';
+ const line=(t,all,m)=>{const whole=all.filter(([c])=>c.length<2).map(([c])=>c),refs=all.filter(([c])=>CH[c]).flatMap(([c,s])=>s?[[c,s]]:real(CH[c]).map(x=>[c,x.id])),prog=[...refs,...whole.flatMap(v=>chapters(v).flatMap(c=>real(c).map(x=>[c.id,x.id])))],[r,n]=[prog.filter(([c,s])=>isRead(c,s)).length,prog.length];return`<li class="syl"><details><summary><span>${esc(t)}<small class="where">খণ্ড ${[...new Set(all.map(([c])=>c[0]))].sort().map(bn).join(', ')}</small></span>${m?`<em>${bn(m)}</em>`:''}${bar(r,n,'পড়া')}<small>${num(r)}/${num(n)}</small></summary><ul>${whole.map(v=>`<li><a href="#/${v}"><span>খণ্ড ${bn(v)}: ${esc(vol(v).t)} (সব অধ্যায়)</span></a></li>`).join('')}${refs.map(([c,s])=>{const x=CH[c]?.sec.find(z=>z.id===s);return x?`<li><a href="#/${c}/${s}">${isRead(c,s)?ic('check'):''}<span>${x.n?esc(x.n)+' ':''}${esc(x.t)}</span>${vtag(c,s)}</a></li>`:''}).join('')}</ul></details></li>`};
+ const tables=(MAP?.exams[e]||[]).filter(t=>e!=='BCS'||/লিখিত/.test(t.t)).map(t=>`<section class="block"><h2>${esc(t.t)}</h2><p class="sub">৫ম খণ্ডের ছক, লাইন ধরে। লাইনে চাপলে প্রতিটি পাঠের লিংক আর বইয়ের পৃষ্ঠা দেখাবে। <a href="#/${t.s}">পুরো ছক</a></p><ul class="lines">${t.l.map(l=>line(l.t,l.r)).join('')}</ul></section>`).join('');
  if(e==='BCS'&&SYL.length)body=`<p class="sub">বিপিএসসির প্রিলিমিনারি সিলেবাস (২০০ নম্বর), লাইন ধরে। ডানের সংখ্যা নম্বর।</p>`+SYL.map(g=>`<section class="block"><h2>${esc(g.g)} <small>${bn(g.m)} নম্বর</small></h2><ul class="lines">${g.l.map(l=>line(l.t,l.r,l.m)).join('')}</ul></section>`).join('')+`<section class="block"><h2>লিখিত পরীক্ষা <small>৯০০ নম্বর</small></h2><p class="sub">আলাদা লিখিত অধ্যায়; বাকি লিখিত অংশ প্রতিটি অধ্যায়ের ভেতরেই আছে (বইয়ের “লিখিত” পাতা দেখুন)।</p><ul class="lines">${order.filter(c=>c.v<5&&c.part==2&&real(c).some(s=>weight(s,'BCS'))).map(c=>line(SHORT[c.v]+' · '+c.t,real(c).filter(s=>weight(s,'BCS')).map(s=>[c.id,s.id]))).join('')}</ul></section>`;
- else body=`<p class="sub">${EXAMS[e]} পরীক্ষার জন্য প্রতিটি অধ্যায়ের পাঠ, গুরুত্ব অনুযায়ী।</p>`+[3,2,1].map(w=>{const cs=order.filter(c=>c.v<5).map(c=>[c,real(c).filter(s=>weight(s,e)===w)]).filter(x=>x[1].length);return cs.length?`<section class="block"><h2>${['','মাঝে মাঝে আসে','নিয়মিত আসে','সবচেয়ে বেশি আসে'][w]} ${stars(w)}</h2><ul class="lines">${cs.map(([c,l])=>line(SHORT[c.v]+' · '+c.t,l.map(s=>[c.id,s.id]))).join('')}</ul></section>`:''}).join('');
- return`${crumbs([['সিলেবাস']])}<header class="lead"><h1>সিলেবাসে কোথায় আছি</h1></header>${pick}${body}`}
+ else if(EXAMS[e])body=`<p class="sub">${EXAMS[e]} পরীক্ষার জন্য প্রতিটি অধ্যায়ের পাঠ, গুরুত্ব অনুযায়ী।</p>`+[3,2,1].map(w=>{const cs=order.filter(c=>c.v<5).map(c=>[c,real(c).filter(s=>weight(s,e)===w)]).filter(x=>x[1].length);return cs.length?`<section class="block"><h2>${['','মাঝে মাঝে আসে','নিয়মিত আসে','সবচেয়ে বেশি আসে'][w]} ${stars(w)}</h2><ul class="lines">${cs.map(([c,l])=>line(SHORT[c.v]+' · '+c.t,l.map(s=>[c.id,s.id]))).join('')}</ul></section>`:''}).join('');
+ return`${crumbs([['সিলেবাস']])}<header class="lead"><h1>সিলেবাসে কোথায় আছি</h1></header>${pick}${e==='BCS'?body+tables:tables+body}`}
 function saved(){
  const m=S.get('marks'),n=S.get('notes'),r=rows();const name=k=>{const z=k.replace(/^[wsq]:/,''),[c,s]=z.includes('#')?z.split('#'):[z.split('/').slice(0,2).join('/'),z.split('/')[2]];const x=CH[c];return x?[`#/${c}/${s||''}`,x.sec.find(z=>z.id===s)?.t||x.t,x.t]:null};
  const mk=Object.keys(m).map(name).filter(Boolean),q=Object.keys(r).filter(i=>r[i][C.MARK]===1),nt=Object.entries(n);
@@ -160,7 +169,7 @@ function clipPage(k){const c=clipOf(String(k||'').toUpperCase());return`${crumbs
 /* ---------- search ---------- */
 let entries=null;
 async function searchPage(q=''){
- main.innerHTML=`${crumbs([['খোঁজ']])}<form class="searchbox" id="search-form" role="search">${ic('search')}<input id="search-in" type="search" placeholder="পাঁচ বইয়ের ভেতরে খুঁজুন: ধারা ৩৯, compound interest, চর্যাপদ…" value="${esc(q)}" aria-label="খোঁজ" autocomplete="off"></form><div id="search-out" aria-live="polite"><p class="sub">সূচি লোড হচ্ছে…</p></div>`;
+ main.innerHTML=`${crumbs([['খোঁজ']])}<form class="searchbox" id="search-form" role="search">${ic('search')}<input id="search-in" type="search" placeholder="সব বইয়ের ভেতরে খুঁজুন: ধারা ৩৯, compound interest, চর্যাপদ…" value="${esc(q)}" aria-label="খোঁজ" autocomplete="off"></form><div id="search-out" aria-live="polite"><p class="sub">সূচি লোড হচ্ছে…</p></div>`;
  const inp=$('#search-in'),out=$('#search-out');if(matchMedia('(hover:hover)').matches)inp.focus();
  if(!entries){const l=await Promise.all(IX.vols.map(v=>data(`content/search/v${v.v}.json`)));entries=l.flat().map(([c,s,title,text])=>({c,s,title,text}))}
  const go=()=>{const v=inp.value.trim();history.replaceState(null,'','#/search/'+encodeURIComponent(v));if(!v){out.innerHTML='<p class="sub">যা জানতে চান লিখুন; বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে।</p>';return}
@@ -183,7 +192,7 @@ async function route(){
  try{
   if(window.Visitor?.on){const p=Visitor.page(a,b,c);if(p)return show(p.html,p.title);if(CH[a+'/'+b]){await Reader.open(a+'/'+b,c,d,()=>current===here);if(current===here)Visitor.after();return}}
   if(!a)return show(home());
-  if(/^[1-5]$/.test(a)){if(!b||TABS.some(t=>t[0]===b))return show(hub(+a,b),SHORT[a]);if(CH[a+'/'+b])return await Reader.open(a+'/'+b,c,d,()=>current===here);}
+  if(/^[1-6]$/.test(a)){if(!b||TABS.some(t=>t[0]===b))return show(hub(+a,b),SHORT[a]);if(CH[a+'/'+b])return await Reader.open(a+'/'+b,c,d,()=>current===here);}
   if(a==='tests')return b==='new'?show(Quiz.builder(),'নতুন টেস্ট'):b==='result'?show(await Quiz.result(+c),'ফলাফল'):b?show(await Quiz.start(b,c,d),'টেস্ট'):show(Quiz.tests(),'মডেল টেস্ট');
   if(a==='run')return Quiz.resume();
   if(a==='quiz')return Quiz.practice(show);
@@ -192,7 +201,7 @@ async function route(){
   if(a==='mistakes')return show(await Quiz.mistakes(),'ভুলের খাতা');
   if(a==='note-q')return Quiz.go({ids:[b],title:'প্রশ্নের নোট'});
   if(a==='saved')return show(saved(),'বুকমার্ক ও নোট');
-  if(a==='syllabus')return show(syllabus(b||exam()||'BCS'),'সিলেবাস');
+  if(a==='syllabus'){await linemap();return show(syllabus(b||exam()||'BCS'),'সিলেবাস')}
   if(a==='links')return show(links(),'দরকারি লিংক');
   if(a==='clips')return show(clips(),'অ্যানিমেশন');
   if(a==='clip')return show(clipPage(b),clipOf(String(b||'').toUpperCase())?.t||'ভিডিও');
@@ -214,6 +223,7 @@ const shelf=meta();shelf.catch(()=>{});                       // starts while th
 async function start(){
  try{
   look();let b;[IX,b,media,RES,SYL]=await shelf;IX.bank=b;ov={s:0};REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
+  if(IX.more&&!window.Visitor?.on)try{IX.vols.push(...await data('content/more.json'))}catch(e){console.warn('More volumes:',e.message)}   // books that only members see at all
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}
   // older apps' records join as soon as they are read; a slow line does not hold the shelf back
@@ -222,9 +232,9 @@ async function start(){
   if(!quick)old.then(again);
   if(!seen)setTimeout(ahead,1500);
  }catch(e){console.error(e);main.innerHTML='<div class="empty"><p>পাঠাগার খোলা গেল না। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।</p><button class="btn" onclick="location.reload()">আবার খুলুন</button></div>'}}
-window.Lib={C,S,$,esc,bn,num,ic,EXAMS,SHORT,TONE,DEEP,LEGEND,KIND,rows,answer,markQ,isMark,legacyNote,data,chapter,bank,cards,qindex,questions,toast,tex,figs,fitSoon,bar,crumbs,opening,isRead,secKey,real,vol,chapters,exam,weight,stars,dueIds,wrongIds,route,clip,linkItem,main,get CH(){return CH},get IX(){return IX},get order(){return order},get media(){return media},get RES(){return RES}};
+window.Lib={linemap,jumps,C,S,$,esc,bn,num,ic,EXAMS,SHORT,TONE,DEEP,LEGEND,KIND,rows,answer,markQ,isMark,legacyNote,data,chapter,bank,cards,qindex,questions,toast,tex,figs,fitSoon,bar,crumbs,opening,isRead,secKey,real,vol,chapters,exam,weight,stars,dueIds,wrongIds,route,clip,linkItem,main,get CH(){return CH},get IX(){return IX},get order(){return order},get media(){return media},get RES(){return RES}};
 /* Fresh records from the cloud (another phone, an older app) redraw the lists; a page being read or an exam is left alone. */
-const again=()=>{if(!/^(|[1-5]|[1-5]\/(?!\d).*|revise|saved|syllabus.*|tests)$/.test(current)||CH[current.split('/').slice(0,2).join('/')]||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const y=scrollY;route().then(()=>scrollTo(0,y))};
+const again=()=>{if(!/^(|[1-6]|[1-6]\/(?!\d).*|revise|saved|syllabus.*|tests)$/.test(current)||CH[current.split('/').slice(0,2).join('/')]||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const y=scrollY;route().then(()=>scrollTo(0,y))};
 window.addEventListener('study-synced',async e=>{if(!IX)return;const c=e.detail.changed;if(c.some(id=>id!=='books-hub'&&id!=='_hub'))await loadLegacy().catch(()=>{});if(c.some(id=>id!=='_hub')){look();again()}});
 for(const e of['study-ready','visitor-ready'])window.addEventListener(e,start,{once:true});
 })();

@@ -9,7 +9,7 @@ async function open(id,sec,h,alive){
  if(cur?.id===id&&$('#reader')){return jump(sec,h)}
  // only a chapter that is really on its way shows the opening book
  const wait=setTimeout(()=>{if(alive())L.main.innerHTML=`<div class="reader" style="--tone:${L.TONE[c.v]};--deep:${L.DEEP[c.v]}"><i></i><article class="page"><header class="chead"><span class="no">${L.esc(c.n)}</span><h1>${L.esc(c.t)}</h1></header>${L.opening('বইটি খোলা হচ্ছে…')}<div class="ghostlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article></div>`},120);
- let d;try{d=await L.chapter(id)}finally{clearTimeout(wait)}if(!alive())return;
+ let d;try{[d,syl]=await Promise.all([L.chapter(id),c.v>4?L.linemap():null])}finally{clearTimeout(wait)}if(!alive())return;
  cur={id,c,d,q:new Map(d.q.map(q=>[q.id,{...q,ch:id}]))};document.title=c.t+' · MathMinistration পাঠাগার';
  const i=L.order.indexOf(c),prev=L.order[i-1],next=L.order[i+1],e=L.exam();
  const toc=`<ol>${c.sec.map(s=>`<li><a href="#/${id}/${s.id}" data-toc="${s.id}">${s.n?`<small>${L.esc(s.n)}</small>`:''}<span>${L.esc(s.t)}</span>${L.stars(L.weight(s,e))}</a></li>`).join('')}</ol>`;
@@ -29,7 +29,7 @@ async function open(id,sec,h,alive){
  watch()}
 const testOf=(c,s,d)=>c.tests?.find(t=>d.q.some(q=>q.test===t.id&&q.sec===s.id));
 function section(s,c,e){
- const d=cur.d,m=c.sec.find(x=>x.id===s.id)||s,key=L.secKey(c.id,s.id),t=testOf(c,s,d),paper=c.v===5&&!t&&d.q.filter(q=>q.sec===s.id).length>=30;
+ const d=cur.d,m=c.sec.find(x=>x.id===s.id)||s,key=L.secKey(c.id,s.id),t=testOf(c,s,d),paper=c.v>4&&!t&&d.q.filter(q=>q.sec===s.id).length>=30;
  const extra=(L.IX.bank[c.id]?.n)?`<button class="btn ghost" data-act="start" data-ch="${c.id}" data-sec="${s.id}" data-src="all">${L.ic('quiz')}এই পাঠের প্রশ্ন</button>`:'';
  const mk=!!L.S.get('marks')[key],nt=L.S.get('notes')['s:'+key];
  const cl=L.media.clips.filter(x=>x.ch===c.id&&x.sec===s.id);
@@ -44,7 +44,7 @@ function section(s,c,e){
 function chapterLinks(id){const l=L.RES.links.filter(x=>x.at?.includes(id));return l.length?`<section class="block"><h2>আরও দেখুন</h2><ul class="lines two">${l.map(L.linkItem).join('')}</ul></section>`:''}
 function noteView(k){const n=L.S.get('notes')[k];return n?`<p class="pre">${L.esc(n.t)}</p>`:''}
 /* A long chapter has hundreds of questions and formulas. The part on screen is finished first; the rest follows in idle moments, one lesson at a time. */
-let todo=[],pin=null;
+let todo=[],pin=null,syl=null;
 const unpin=()=>{pin=null};for(const t of['wheel','touchmove','keydown','pointerdown'])addEventListener(t,unpin,{passive:true});
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:600}):setTimeout(f,30);
 function finish(e){if(!e||e.dataset.done)return;e.dataset.done=1;enhance(e)}
@@ -55,6 +55,8 @@ function prepare(root,first){
   finish(todo[0]);pin?.scrollIntoView({block:pin.dataset.pin||'start'});idle(step)};
  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){finish(e.target);near.unobserve(e.target);L.fitSoon()}}),{rootMargin:'900px 0px'});todo.forEach(e=>near.observe(e));idle(step)}
 function enhance(root){
+ /* members: every line that names another volume gets a link to each lesson it covers. Rows are found by their place, so this comes before anything else changes the page. */
+ const at=root.id&&syl?.sec[cur.id+'/'+root.id];if(at){const l=[...root.querySelector('.body').querySelectorAll('tr,li,p')];for(const i in at){const e=l[i];if(e?.matches('tr'))e.insertAdjacentHTML('afterend',`<tr class="sxr"><td colspan="${[...e.cells].reduce((a,c)=>a+c.colSpan,0)}">${L.jumps(at[i])}</td></tr>`);else e?.insertAdjacentHTML('beforeend',L.jumps(at[i]))}}
  for(const e of root.querySelectorAll('.banknote'))e.textContent=(cur.c.v===2?'Codes: ':'সংক্ষেপ: ')+(L.LEGEND[e.dataset.bn]||'');
  for(const e of root.querySelectorAll('.q[data-q]')){const q=cur.q.get(e.dataset.q);if(q)Quiz.card(e,q,{inline:true})}
  for(const e of root.querySelectorAll('.fig img'))e.style.width=Math.round(e.getAttribute('width')*1.45)+'px';
@@ -80,8 +82,8 @@ async function pick(){const all=await voices();for(const l of['bn','en']){const 
 const HOW=`<h3>এই ডিভাইসে বাংলা কণ্ঠ নেই</h3><p>তাই বাংলা অংশ পড়ে শোনানো যাচ্ছে না। একবার যোগ করলেই চলবে:</p><ul><li><b>সবচেয়ে সহজ (কম্পিউটার):</b> সাইটটি Microsoft Edge ব্রাউজারে খুলুন; এতে বাংলা কণ্ঠ (Nabanita, Pradeep) আগে থেকেই থাকে, ইন্টারনেট লাগে।</li><li><b>Android:</b> Settings → System → Languages → Text-to-speech output → Speech Services by Google → Install voice data → Bangla (Bangladesh) বা Bengali (India)।</li><li><b>iPhone/iPad:</b> Settings → Accessibility → Spoken Content → Voices-এ বাংলা থাকলে সেটি নামান।</li></ul><p>যোগ করার পর ব্রাউজার বন্ধ করে আবার খুলুন।</p>`;
 /* block element -> spoken text with a map back to DOM positions */
 const BLOCK='p,li,h2,h3,h4,h5,tr,blockquote,figcaption,summary,.mm-c,.q-s,.M,.vq>div';
-function collect(root){const all=[...root.querySelectorAll(BLOCK)].filter(e=>!e.closest('.notebox,.stools,.sf,.toc,.rbar,.q-x,.banknote,.crumbs,.pn,.draft,[hidden]')&&!(e.matches('p,.M')&&e.parentElement.closest('li,tr,.q-s,blockquote,.vq>div'))&&!(e.matches('li')&&e.closest('tr'))&&!(e.matches('.M')&&e.parentElement.closest('p'))&&e.getClientRects().length);
- return all.map(el=>{let text='';const map=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(n.nodeType===3)return NodeFilter.FILTER_ACCEPT;if(n.dataset?.tex!==undefined)return NodeFilter.FILTER_ACCEPT;if(n!==el&&(n.matches('ul,ol,button,.hot,img,svg')||(n.matches(BLOCK)&&!n.matches('p,.M'))))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_SKIP}});
+function collect(root){const all=[...root.querySelectorAll(BLOCK)].filter(e=>!e.closest('.notebox,.stools,.sf,.toc,.rbar,.q-x,.banknote,.crumbs,.pn,.draft,[hidden]')&&!(e.matches('p,.M')&&e.parentElement.closest('li,tr,.q-s,blockquote,.vq>div'))&&!(e.matches('li')&&e.closest('tr'))&&!e.matches('.sxr,.sx p')&&!(e.matches('.M')&&e.parentElement.closest('p'))&&e.getClientRects().length);
+ return all.map(el=>{let text='';const map=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(n.nodeType===3)return NodeFilter.FILTER_ACCEPT;if(n.dataset?.tex!==undefined)return NodeFilter.FILTER_ACCEPT;if(n!==el&&(n.matches('ul,ol,button,.hot,img,svg,.sx')||(n.matches(BLOCK)&&!n.matches('p,.M'))))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_SKIP}});
   const lang=/[\u0980-\u09ff]/.test(el.textContent)||cur.c.v!==2?'bn':'en';
   const add=(t,n)=>{map.push({at:text.length,len:t.length,n});text+=t};
   if(el.dataset.tex!==undefined)add(C.sayMath(el.dataset.tex,lang),el);else{let n=w.nextNode();while(n){if(n.nodeType===1){const m=n;add(' '+C.sayMath(m.dataset.tex,lang)+' ',m);do n=w.nextNode();while(n&&m.contains(n));continue}
