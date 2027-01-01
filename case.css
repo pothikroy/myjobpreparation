@@ -20,7 +20,7 @@
 .bay:has(.vols)::before{background:linear-gradient(#0009 0,#0000 16%),linear-gradient(90deg,#000b,#0000 9%,#0000 91%,#000b),radial-gradient(24% 92% at 27% 0,#ffd99a80,#ffc27340 40%,#0000),radial-gradient(24% 92% at 73% 0,#ffd99a80,#ffc27340 40%,#0000),radial-gradient(70% 90% at 50% 0,#ffcf8226,#0000)}
 .lamps{position:absolute!important;inset:0;pointer-events:none}
 /* the five volumes */
-.vols{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2.4vw,34px);align-items:end}
+.vols{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:clamp(14px,2.4vw,34px);align-items:end}
 .vol{position:relative;display:block;aspect-ratio:.707;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.75,.25,1);animation:settle .9s calc(.25s + var(--i)*.09s) both cubic-bezier(.2,.8,.3,1)}
 @keyframes settle{from{opacity:0;transform:translateY(-16px)}}
 .vol::before{content:'';position:absolute;left:3%;right:-5%;bottom:-3px;height:20px;background:radial-gradient(50% 50%,#000d,#0000);opacity:.9;transition:.6s}

@@ -59,6 +59,17 @@
     { v:3, bn:'গণিত ও মানসিক দক্ষতা', en:'Math, mental ability, analytical', tone:265, deep:'#472189' }, { v:4, bn:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি', en:'GK, science, ICT, banking', tone:27, deep:'#763605' },
     { v:5, bn:'পরীক্ষাভিত্তিক প্লেবুক', en:'Exam playbooks and model tests', tone:345, deep:'#750B25' }
   ];
+  // Books that only members see: their names and covers stand in locked files, so nothing about them is written here.
+  const place = b => b.v > 5 ? 'সঙ্গী বই' : 'খণ্ড ' + bn(b.v), cover = (b,q) => b.v > 5 ? `data-vsrc="content/media/cover-${b.v}.jpg"` : `src="content/media/cover-${b.v}.jpg?v=${q}"`;
+  let moreTries = 3;   // the key or the network may be late once
+  async function moreBooks() {
+    if (moreTries < 1 || !window.Vault) return; const left = moreTries - 1; moreTries = 0;
+    try {
+      const list = await Vault.json(await fetch('content/more.json').then(r => r.ok ? r : Promise.reject(new Error(r.status))),'content/more.json');
+      for (const b of list) { volumes.push({ v:b.v, bn:b.t, en:b.en, tone:213, deep:'#2A3139' }); short[b.v] = b.t.split(' (')[0]; }
+      caseWide = null; renderCase(true); if (view === 'library') renderLibrary();
+    } catch (e) { moreTries = left; console.warn('More books:',e.message); }
+  }
   const shelves = [
     { id:'tool', group:'Beside the books', name:'Study tools', tones:[172,38,352,212,266,24,146] },
     { id:'archive', group:'Earlier', name:'Earlier apps', tones:[210,24,172,352] },
@@ -68,7 +79,7 @@
   const look = {};
   for (const shelf of shelves) modules.filter(m => m.role === shelf.id).forEach((m,i) => { look[m.id] = { tone:shelf.tones[i % shelf.tones.length], height:heights[(i*3 + shelf.id.length) % heights.length] }; });
   const href = mod => mod.role === 'hub' ? mod.path : '#study/' + mod.id;
-  const volume = b => `<article class="book volume" style="--tone:${b.tone};--deep:${b.deep};--book-h:232px"><a class="book-cover" href="learn.html#/${b.v}" title="${esc(b.bn)}"><span class="book-shelfmark">Volume ${b.v}</span><span class="book-title">${esc(b.bn)}</span><span class="book-sub">${esc(b.en)}</span><img src="content/media/cover-${b.v}.jpg?v=2" alt="" onerror="this.remove()"></a></article>`;
+  const volume = b => `<article class="book volume" style="--tone:${b.tone};--deep:${b.deep};--book-h:232px"><a class="book-cover" href="learn.html#/${b.v}" title="${esc(b.bn)}"><span class="book-shelfmark">${b.v > 5 ? 'Companion' : 'Volume '+b.v}</span><span class="book-title">${esc(b.bn)}</span><span class="book-sub">${esc(b.en)}</span><img ${cover(b,2)} alt="" onerror="this.remove()"></a></article>`;
   const volumeShelf = list => list.length ? `<section class="shelf"><header class="shelf-plate"><span>Job exams</span><h2>Five-book library</h2><small><a class="text-link" href="learn.html">Open the library</a></small></header><div class="shelf-row volumes">${list.map(volume).join('')}</div></section>` : '';
   function card(mod) {
     const s = metric(mod.id), data = StudyStore.hubData(), saved = !!(data.saved || {})[mod.id], style = look[mod.id] || { tone:172, height:216 };
@@ -79,13 +90,13 @@
   const bn = n => format(n).replace(/\d/g,d => '০১২৩৪৫৬৭৮৯'[d]);
   const short = {1:'বাংলা',2:'English',3:'গণিত',4:'সাধারণ জ্ঞান',5:'প্লেবুক'};
   let caseWide = null, caseRows = '';
-  function renderCase() {
+  function renderCase(settled) {
     const wide = !mobileNavigation.matches;
     if (caseWide !== wide) {
       caseWide = wide;
-      const vol = (b,i) => `<a class="vol" href="learn.html#/${b.v}" style="--deep:${b.deep};--i:${i}" aria-label="খণ্ড ${bn(b.v)}: ${esc(b.bn)}"><span class="hard"></span><span class="leaves"></span><span class="page">${esc(b.bn)}</span><span class="inside"></span><span class="front"><img src="content/media/cover-${b.v}.jpg?v=3" alt=""></span></a>`;
-      const bay = (list,two) => `<div class="bay"><div class="lamps" aria-hidden="true">${'<b></b>'.repeat(9)}</div><div class="vols ${two ? 'two' : ''}">${list.map(b => vol(b,b.v-1)).join('')}</div><div class="board">${list.map(b => `<span class="tag"><a href="learn.html#/${b.v}" tabindex="-1" aria-hidden="true">${short[b.v]}</a></span>`).join('')}</div></div>`;
-      $('case-volumes').innerHTML = wide ? bay(volumes) : bay(volumes.slice(0,3)) + bay(volumes.slice(3),true);
+      const vol = (b,i) => `<a class="vol" href="learn.html#/${b.v}" style="--deep:${b.deep};--i:${settled ? 0 : i}${settled && b.v < 6 ? ';animation:none' : ''}" aria-label="${place(b)}: ${esc(b.bn)}"><span class="hard"></span><span class="leaves"></span><span class="page">${esc(b.bn)}</span><span class="inside"></span><span class="front"><img ${cover(b,3)} alt=""></span></a>`;
+      const bay = (list,two) => `<div class="bay"><div class="lamps" aria-hidden="true">${'<b></b>'.repeat(9)}</div><div class="vols ${two ? 'two' : ''}" style="--n:${list.length}">${list.map(b => vol(b,b.v-1)).join('')}</div><div class="board">${list.map(b => `<span class="tag"><a href="learn.html#/${b.v}" tabindex="-1" aria-hidden="true">${esc(short[b.v])}</a></span>`).join('')}</div></div>`;
+      $('case-volumes').innerHTML = wide ? bay(volumes) : bay(volumes.slice(0,3)) + bay(volumes.slice(3),volumes.length === 5);
     }
     const tools = modules.filter(m => m.role === 'tool' || (wide && m.role === 'archive')), per = wide ? Math.ceil(tools.length/2) : 5, rows = [];
     for (let i=0;i<tools.length;i+=per) rows.push(tools.slice(i,i+per));
@@ -158,6 +169,7 @@
     $('sync-status').classList.toggle('pending',!!state.error);
     $('footer-sync').textContent = state.lastSync ? 'Last cloud sync '+new Date(state.lastSync).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : state.label;
     if (!state.uid) return;
+    moreBooks();
     summaries = await StudyStore.summaries();
     renderOverview(); if (view === 'library') renderLibrary();
   }
